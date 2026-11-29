@@ -23,6 +23,7 @@ const REQUEST_STATUS = {
 
 const COEXISTENCE_LABEL = { sim: 'Sim', nao: 'Não', nao_informado: 'Não informado' };
 const ENERGY_LABEL = { baixo: 'Baixa', medio: 'Média', alto: 'Alta' };
+const ANIMAL_AGE_LABEL = { filhote: 'Filhote', jovem: 'Jovem', adulto: 'Adulto', idoso: 'Idoso' };
 const REPORT_CATEGORY_LABEL = {
   informacao_falsa: 'Informação falsa',
   maus_tratos: 'Suspeita de maus-tratos',
@@ -48,6 +49,9 @@ function escapeHTML(value) {
 }
 function escapeAttr(value) {
   return escapeHTML(value);
+}
+function animalAgeLabel(ageGroup) {
+  return Object.hasOwn(ANIMAL_AGE_LABEL, ageGroup) ? ANIMAL_AGE_LABEL[ageGroup] : ageGroup || '';
 }
 function safeImageSrc(value) {
   const src = String(value || '');

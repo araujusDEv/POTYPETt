@@ -8,13 +8,16 @@
 // Guarda qual valor está ativo em cada "chip" de filtro (espécie, castrado,
 // vacinado), já que eles não são <select> e precisam de controle manual.
 const activeChips = {};
+const singleFilterFields = ['f-q', 'f-city', 'f-size', 'f-sex', 'f-kids', 'f-energy'];
 
 // Lê todos os campos de filtro da tela, aplica um a um sobre a lista de
 // animais aprovados e redesenha o grid de resultados.
 function applyFilters() {
   const q = document.getElementById('f-q').value.toLowerCase();
   const city = document.getElementById('f-city').value.toLowerCase();
-  const age = document.getElementById('f-age').value;
+  const ages = new Set(
+    Array.from(document.querySelectorAll('#f-age input:checked'), (input) => input.value),
+  );
   const size = document.getElementById('f-size').value;
   const sex = document.getElementById('f-sex').value;
   const kids = document.getElementById('f-kids').value;
@@ -30,7 +33,7 @@ function applyFilters() {
       (a) => a.name.toLowerCase().includes(q) || (a.breed || '').toLowerCase().includes(q),
     );
   if (city) animals = animals.filter((a) => a.city.toLowerCase().includes(city));
-  if (age) animals = animals.filter((a) => a.age_group === age);
+  if (ages.size) animals = animals.filter((a) => ages.has(a.age_group));
   if (size) animals = animals.filter((a) => a.size === size);
   if (sex) animals = animals.filter((a) => a.sex === sex);
   if (kids) animals = animals.filter((a) => a.coexistence && a.coexistence.kids === 'sim');
@@ -41,6 +44,10 @@ function applyFilters() {
   if (activeChips.dewormed) animals = animals.filter((a) => a.dewormed);
   if (activeChips.special_needs) animals = animals.filter((a) => a.special_needs);
   if (activeChips.urgent) animals = animals.filter(animalNeedsAttention);
+
+  document.getElementById('age-filter-selection').textContent = ages.size
+    ? ' (' + ages.size + ')'
+    : '';
 
   // Marca quais desses animais já são favoritos do usuário logado, pra
   // desenhar o coração preenchido no card certo.
@@ -61,8 +68,11 @@ function applyFilters() {
 }
 
 function clearFilters() {
-  ['f-q', 'f-city', 'f-age', 'f-size', 'f-sex', 'f-kids', 'f-energy'].forEach((id) => {
+  singleFilterFields.forEach((id) => {
     document.getElementById(id).value = '';
+  });
+  document.querySelectorAll('#f-age input:checked').forEach((input) => {
+    input.checked = false;
   });
   Object.keys(activeChips).forEach((k) => delete activeChips[k]);
   document.querySelectorAll('.chip.active').forEach((c) => c.classList.remove('active'));
@@ -71,10 +81,11 @@ function clearFilters() {
 
 App.ready(() => {
   // Qualquer alteração em qualquer campo de filtro já refiltra a lista.
-  ['f-q', 'f-city', 'f-age', 'f-size', 'f-sex', 'f-kids', 'f-energy'].forEach((id) => {
+  singleFilterFields.forEach((id) => {
     document.getElementById(id).addEventListener('input', applyFilters);
     document.getElementById(id).addEventListener('change', applyFilters);
   });
+  document.getElementById('f-age').addEventListener('change', applyFilters);
 
   document.getElementById('btn-clear-filters').addEventListener('click', clearFilters);
 

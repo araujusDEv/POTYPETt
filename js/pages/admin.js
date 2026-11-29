@@ -654,7 +654,7 @@ async function reviewAnimal(id, decision = 'approved') {
     ['Espécie', animal.species],
     ['Sexo', animal.sex],
     ['Porte', animal.size],
-    ['Idade', animal.age_group],
+    ['Idade', animalAgeLabel(animal.age_group)],
     ['Raça', animal.breed],
     ['Contato público', animal.contact],
     ['Castrado', animal.neutered ? 'Sim' : 'Não'],

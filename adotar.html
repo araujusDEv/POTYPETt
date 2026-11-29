@@ -48,12 +48,6 @@
 <option>Umarizal</option><option>Itaú</option><option>Severiano Melo</option>
 <option>Rodolfo Fernandes</option><option>Pau dos Ferros</option>
 </select>
-    <select id="f-age" aria-label="Filtrar por idade">
-      <option value="">Idade</option>
-      <option value="filhote">Filhote</option>
-      <option value="adulto">Adulto</option>
-      <option value="idoso">Idoso</option>
-    </select>
     <select id="f-size" aria-label="Filtrar por porte">
       <option value="">Porte</option>
       <option value="pequeno">Porte pequeno</option>
@@ -75,6 +69,16 @@
       <option value="medio">Energia média</option>
       <option value="alto">Energia alta</option>
     </select>
+    <details class="age-filter" open>
+      <summary>Idade<span id="age-filter-selection"></span></summary>
+      <fieldset id="f-age" class="age-filter-options">
+        <legend class="sr-only">Faixas de idade</legend>
+        <label><input type="checkbox" value="filhote"> 0 a 6 meses (filhotes)</label>
+        <label><input type="checkbox" value="jovem"> 7 meses a 5 anos (jovens)</label>
+        <label><input type="checkbox" value="adulto"> 6 a 10 anos (adultos)</label>
+        <label><input type="checkbox" value="idoso"> 11 anos ou mais (idosos)</label>
+      </fieldset>
+    </details>
   </div>
 
   <div class="chips">
@@ -88,7 +92,7 @@
   </div>
 
   <div class="filters-bar-actions">
-    <span class="results-count" id="results-count"></span>
+    <span class="results-count" id="results-count" aria-live="polite"></span>
     <button class="btn btn-outline btn-sm" id="btn-clear-filters">Limpar filtros</button>
   </div>
 

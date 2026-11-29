@@ -199,6 +199,50 @@ textarea { max-width: 100%; }
 .checkbox-row { margin: 12px 0; align-items: flex-start; }
 input[type='checkbox'] { accent-color: #006D6A; width: 17px; height: 17px; flex: 0 0 auto; margin-top: 3px; }
 .filters-bar { gap: 12px; padding: 22px; border-radius: 20px; }
+.age-filter {
+  flex: 1 1 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+.age-filter summary {
+  padding: 10px 14px;
+  color: var(--color-ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.age-filter summary span {
+  color: var(--color-ink-soft);
+  font-weight: 400;
+}
+.age-filter-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  column-gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 14px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+.age-filter-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-size: .9rem;
+  cursor: pointer;
+}
+.age-filter-options input[type='checkbox'] {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
 .chip { min-height: 42px; padding: 9px 17px; }
 .chips { gap: 9px; }
 .dashboard-stat { border-radius: 20px; box-shadow: var(--shadow-soft); }
