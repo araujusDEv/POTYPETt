@@ -29,10 +29,7 @@ async function renderAnimalDetail(trackView = true) {
   );
   currentAnimalPhotos = photos;
   currentAnimalName = animal.name || 'Animal';
-  const ageLabel =
-    { filhote: 'Filhote', adulto: 'Adulto', idoso: 'Idoso' }[animal.age_group] ||
-    animal.age_group ||
-    'Não informado';
+  const ageLabel = animalAgeLabel(animal.age_group) || 'Não informado';
   const naoInformado = (v) =>
     v === undefined || v === null || v === '' ? '<i>Não informado</i>' : escapeHTML(v);
 

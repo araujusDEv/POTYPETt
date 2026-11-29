@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const animalAgeGroups = require('../lib/animal-age.cjs');
 const root = path.resolve(__dirname, '..');
 const normalized = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 const hash = (v) => crypto.createHash('sha256').update(v).digest('hex');
@@ -77,7 +78,7 @@ async function preflight({ directory = path.join(root, 'fotos-cadastro'), env = 
     const label = 'animals[' + i + ']'; identity(a, 'animals', label, a?.name);
     for (const k of ['name', 'breed', 'city', 'neighborhood', 'contact']) text(a, k, label, 1, 120);
     text(a, 'description', label, 1, 2000); text(a, 'history', label, 1, 3000);
-    for (const [k, choices] of [['species', ['cachorro', 'gato']], ['sex', ['macho', 'femea']], ['size', ['pequeno', 'medio', 'grande']], ['age_group', ['filhote', 'adulto', 'idoso']]]) option(a, k, choices, label);
+    for (const [k, choices] of [['species', ['cachorro', 'gato']], ['sex', ['macho', 'femea']], ['size', ['pequeno', 'medio', 'grande']], ['age_group', animalAgeGroups]]) option(a, k, choices, label);
     for (const k of ['vaccinated', 'dewormed', 'neutered']) if (typeof a?.[k] !== 'boolean') issues.push(label + '.' + k + ': informe verdadeiro ou falso.');
   }
   if (lists.animals.filter((a) => a?.owner === 'ong').length !== 4 || lists.animals.filter((a) => a?.owner === 'usuario').length !== 1)

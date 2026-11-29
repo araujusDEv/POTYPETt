@@ -6,10 +6,7 @@ function favoriteButtonHTML(animalId, isFavorite) {
 
 function animalCardHTML(animal, isFavorite) {
   const cover = safeImageSrc(animal.photos && animal.photos[0]);
-  const ageLabel =
-    { filhote: 'Filhote', adulto: 'Adulto', idoso: 'Idoso' }[animal.age_group] ||
-    animal.age_group ||
-    '';
+  const ageLabel = animalAgeLabel(animal.age_group);
   const sizeLabel =
     { pequeno: 'Pequeno', medio: 'Médio', grande: 'Grande' }[animal.size] || animal.size || '';
   const priorities = animalPriorityReasons(animal);
