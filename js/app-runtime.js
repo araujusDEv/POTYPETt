@@ -70,6 +70,7 @@ const App = {
       privatePlan.missing = '/api/missing?media=gallery';
       privatePlan.sightings = '/api/sightings';
     }
+    if (page === 'desaparecido.html') privatePlan.sightings = '/api/sightings';
     if (['cadastrar-animal.html', 'cadastrar-desaparecido.html'].includes(page))
       privatePlan.limits = '/api/account/limits';
     if (page === 'solicitar-campanha.html') privatePlan.animals = '/api/animals/cards?view=manage';
