@@ -148,8 +148,11 @@ App.ready(async () => {
   requestUser = Auth.requireAuth();
   if (!requestUser) return;
   try {
+    const CAMPAIGN_ANIMAL_STATUS = ['disponivel', 'em_processo'];
+    const canLink = (a) =>
+      CAMPAIGN_ANIMAL_STATUS.includes(a.status) && !a.archivedAt && !a.withdrawnAt;
     const animals = Store.getAnimals().filter(
-      (a) => Number(a.ownerId) === requestUser.id || requestUser.role === 'admin',
+      (a) => (Number(a.ownerId) === requestUser.id || requestUser.role === 'admin') && canLink(a),
     );
     document.getElementById('f-animalId').innerHTML += animals
       .map(
@@ -192,6 +195,21 @@ App.ready(async () => {
       const d = requestCampaign.draft;
       for (const key of requestFields)
         if (d[key] !== undefined) document.getElementById('f-' + key).value = d[key];
+        const linkedId = Number(d.animalId);
+      if (linkedId && !animals.some((a) => a.id === linkedId)) {
+        const linked = Store.getAnimals().find((a) => a.id === linkedId);
+        if (linked) {
+          animals.push(linked);
+          document.getElementById('f-animalId').innerHTML +=
+            '<option value="' +
+            linked.id +
+            '">' +
+            fundEscape(linked.name) +
+            ' · ' +
+            fundEscape(ANIMAL_STATUS[linked.status]) +
+            '</option>';
+        }
+      }
       for (const key of ['animalId', 'organizationId'])
         document.getElementById('f-' + key).value = d[key] || '';
       for (const key of ['photoConsent', 'receiverAuthorization', 'closeRequested'])
