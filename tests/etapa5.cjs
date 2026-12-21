@@ -484,6 +484,10 @@ function change(id, fn) {
     pass(
       'retirada de evidência usada preserva arquivo e decisões; correção exige novo arquivo ativo e nova revisão',
     );
+    await admin.call('PATCH', '/api/animals/' + draft.animalId, {
+      status: 'disponivel',
+      reason: 'Fixture: animal volta a ficar disponível para nova campanha.',
+    });
     let abandoned = await create();
     result = await upload(abandoned, doc);
     abandoned = result.c;
